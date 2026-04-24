@@ -3,13 +3,61 @@
 <style>
 
 /* SweetAlert Hapus Barang - Dark Mode */
+body.dark-mode .swal2-title { color:#000 !important; }
+body.dark-mode .swal2-html-container { color:#000 !important; }
 
-body.dark-mode .swal2-title{
-color:#000 !important;
+/* Filter Cards */
+.filter-card {
+    background: #1f2937;
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 14px;
+    padding: 16px 20px;
+    color: white;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    transition: 0.3s;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+.filter-card:hover {
+    transform: translateY(-3px);
+    color: white;
 }
 
-body.dark-mode .swal2-html-container{
-color:#000 !important;
+/* Specific Card Colors for ALL states (Inactive, Hover, Active) */
+
+/* Semua Barang (Blue) */
+.filter-semua { background: rgba(59, 130, 246, 0.15); border-color: rgba(59, 130, 246, 0.4); }
+.filter-semua:hover { background: rgba(59, 130, 246, 0.25); border-color: rgba(59, 130, 246, 0.6); }
+.filter-semua.active { background: linear-gradient(135deg, #3b82f6, #2563eb); border-color: #60a5fa; box-shadow: 0 8px 20px rgba(59, 130, 246, 0.4); }
+
+/* Total Terjual (Green) */
+.filter-terjual { background: rgba(16, 185, 129, 0.15); border-color: rgba(16, 185, 129, 0.4); }
+.filter-terjual:hover { background: rgba(16, 185, 129, 0.25); border-color: rgba(16, 185, 129, 0.6); }
+.filter-terjual.active { background: linear-gradient(135deg, #10b981, #059669); border-color: #34d399; box-shadow: 0 8px 20px rgba(16, 185, 129, 0.4); }
+
+/* Produk Terlaris (Orange) */
+.filter-terlaris { background: rgba(245, 158, 11, 0.15); border-color: rgba(245, 158, 11, 0.4); }
+.filter-terlaris:hover { background: rgba(245, 158, 11, 0.25); border-color: rgba(245, 158, 11, 0.6); }
+.filter-terlaris.active { background: linear-gradient(135deg, #f59e0b, #d97706); border-color: #fbbf24; box-shadow: 0 8px 20px rgba(245, 158, 11, 0.4); }
+
+/* Stok Menipis (Red) */
+.filter-menipis { background: rgba(239, 68, 68, 0.15); border-color: rgba(239, 68, 68, 0.4); }
+.filter-menipis:hover { background: rgba(239, 68, 68, 0.25); border-color: rgba(239, 68, 68, 0.6); }
+.filter-menipis.active { background: linear-gradient(135deg, #ef4444, #dc2626); border-color: #fca5a5; box-shadow: 0 8px 20px rgba(239, 68, 68, 0.4); }
+.filter-icon {
+    font-size: 28px;
+    opacity: 0.9;
+}
+.filter-info h5 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 700;
+}
+.filter-info span {
+    font-size: 12px;
+    opacity: 0.8;
 }
 
 </style>
@@ -28,11 +76,51 @@ color:#000 !important;
 </div>
 </div>
 
+<div class="row mb-4">
+    <div class="col-md-3">
+        <a href="?tab=semua" class="filter-card filter-semua {{ $tab == 'semua' ? 'active' : '' }}">
+            <div class="filter-icon"><i class="bi bi-box-seam"></i></div>
+            <div class="filter-info">
+                <span>Semua Barang</span>
+                <h5>{{ $stat_semua }} Item</h5>
+            </div>
+        </a>
+    </div>
+    <div class="col-md-3">
+        <a href="?tab=terjual" class="filter-card filter-terjual {{ $tab == 'terjual' ? 'active' : '' }}">
+            <div class="filter-icon"><i class="bi bi-cart-check"></i></div>
+            <div class="filter-info">
+                <span>Total Barang Terjual</span>
+                <h5>{{ $stat_terjual }} Item laku</h5>
+            </div>
+        </a>
+    </div>
+    <div class="col-md-3">
+        <a href="?tab=terlaris" class="filter-card filter-terlaris {{ $tab == 'terlaris' ? 'active' : '' }}">
+            <div class="filter-icon"><i class="bi bi-star"></i></div>
+            <div class="filter-info">
+                <span>Produk Terlaris</span>
+                <h5>Top Produk</h5>
+            </div>
+        </a>
+    </div>
+    <div class="col-md-3">
+        <a href="?tab=menipis" class="filter-card filter-menipis {{ $tab == 'menipis' ? 'active' : '' }}">
+            <div class="filter-icon"><i class="bi bi-exclamation-triangle"></i></div>
+            <div class="filter-info">
+                <span>Stok Menipis</span>
+                <h5>{{ $stat_menipis }} Item</h5>
+            </div>
+        </a>
+    </div>
+</div>
+
 <div class="card shadow-sm">
 <div class="card-body">
 
 <!-- Search & Filter -->
 <form method="GET" action="/barang">
+<input type="hidden" name="tab" value="{{ $tab }}">
 
 <div class="row mb-3">
 
@@ -112,6 +200,7 @@ Reset
 <th>Merk</th>
 <th>Type</th>
 <th>Stok</th>
+<th>Terjual</th>
 <th>Harga Jual</th>
 <th width="150">Aksi</th>
 </tr>
@@ -162,6 +251,12 @@ style="border-radius:8px;">
 {{ $b->stok }}
 </span>
 @endif
+</td>
+
+<td>
+    <span class="badge bg-primary">
+        {{ $b->transaksi_details_sum_jumlah ?? 0 }}
+    </span>
 </td>
 
 <td>@rupiah($b->harga_jual)</td>

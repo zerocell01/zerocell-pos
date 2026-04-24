@@ -16,22 +16,18 @@ class KasirController extends Controller
 
     public function store(Request $request)
     {
-        $total = $request->total ?? 0;
-        $bayar = $request->bayar ?? 0;
-
-        $kembali = $bayar - $total;
-
-        $dihutang = 0;
-
-        if($bayar < $total){
-            $dihutang = $total - $bayar;
-        }
-
         Kasir::create([
-            'total' => $total,
-            'bayar' => $bayar,
-            'kembali' => $kembali,
-            'dihutang' => $dihutang
+            'uang_2000' => $request->uang_2000 ?? 0,
+            'uang_5000' => $request->uang_5000 ?? 0,
+            'uang_10000' => $request->uang_10000 ?? 0,
+            'uang_20000' => $request->uang_20000 ?? 0,
+            'uang_50000' => $request->uang_50000 ?? 0,
+            'uang_100000' => $request->uang_100000 ?? 0,
+            'atm' => $request->atm ?? 0,
+            'dihutang' => $request->dihutang ?? $request->hutang ?? 0,
+            'uang_paket_data' => $request->uang_paket_data ?? 0,
+            'uang_pulsa' => $request->uang_pulsa ?? 0,
+            'uang_tabungan' => $request->uang_tabungan ?? 0,
         ]);
 
         return redirect()->back()->with('success','Data kasir ditambahkan');
@@ -47,14 +43,17 @@ class KasirController extends Controller
  public function update(Request $request,$id)
 {
     Kasir::find($id)->update([
-        'uang_2000' => $request->uang_2000,
-        'uang_5000' => $request->uang_5000,
-        'uang_10000' => $request->uang_10000,
-        'uang_20000' => $request->uang_20000,
-        'uang_50000' => $request->uang_50000,
-        'uang_100000' => $request->uang_100000,
-        'atm' => $request->atm,
-        'dihutang' => $request->dihutang,
+        'uang_2000' => $request->uang_2000 ?? 0,
+        'uang_5000' => $request->uang_5000 ?? 0,
+        'uang_10000' => $request->uang_10000 ?? 0,
+        'uang_20000' => $request->uang_20000 ?? 0,
+        'uang_50000' => $request->uang_50000 ?? 0,
+        'uang_100000' => $request->uang_100000 ?? 0,
+        'atm' => $request->atm ?? 0,
+        'dihutang' => $request->dihutang ?? $request->hutang ?? 0,
+        'uang_paket_data' => $request->uang_paket_data ?? 0,
+        'uang_pulsa' => $request->uang_pulsa ?? 0,
+        'uang_tabungan' => $request->uang_tabungan ?? 0,
     ]);
 
     return redirect('/kasir')->with('success','Data berhasil diupdate');

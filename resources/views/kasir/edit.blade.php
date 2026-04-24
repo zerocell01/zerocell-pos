@@ -57,14 +57,29 @@ box-shadow:0 6px 20px rgba(0,0,0,0.06);
 
 <div class="row mt-3">
 
-<div class="col-md-6">
+<div class="col-md-3">
 <label>Uang ATM</label>
 <input type="number" name="atm" class="form-control" value="{{ $data->atm }}">
 </div>
 
-<div class="col-md-6">
+<div class="col-md-3">
 <label>diHutang</label>
 <input type="number" name="dihutang" class="form-control" value="{{ $data->dihutang }}">
+</div>
+
+<div class="col-md-3">
+<label>Uang Paket Data</label>
+<input type="number" name="uang_paket_data" class="form-control" value="{{ $data->uang_paket_data }}">
+</div>
+
+<div class="col-md-3">
+<label>Uang Pulsa</label>
+<input type="number" name="uang_pulsa" class="form-control" value="{{ $data->uang_pulsa }}">
+</div>
+
+<div class="col-md-3 mt-3">
+<label>Uang Tabungan</label>
+<input type="number" name="uang_tabungan" class="form-control" value="{{ $data->uang_tabungan }}">
 </div>
 
 </div>

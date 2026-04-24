@@ -9,7 +9,9 @@ class BarangController extends Controller
 {
     public function index(Request $request)
     {
-        $query = Barang::query();
+        $tab = $request->tab ?? 'semua';
+        
+        $query = Barang::withSum('transaksi_details', 'jumlah');
 
         // Search
         if($request->search){
@@ -31,7 +33,26 @@ class BarangController extends Controller
             $query->where('type',$request->type);
         }
 
+        // Tab Filters
+        if ($tab == 'terjual') {
+            $query->whereHas('transaksi_details');
+        } elseif ($tab == 'terlaris') {
+            $query->whereHas('transaksi_details')
+                  ->orderByDesc('transaksi_details_sum_jumlah');
+        } elseif ($tab == 'menipis') {
+            $query->where('stok', '<=', 5);
+        } 
+        
+        if ($tab != 'terlaris') {
+            $query->latest();
+        }
+
         $barang = $query->paginate(10);
+
+        // Statistics
+        $stat_semua = Barang::count();
+        $stat_terjual = Barang::whereHas('transaksi_details')->count();
+        $stat_menipis = Barang::where('stok', '<=', 5)->count();
 
         // Data Filter
         $kategori = Barang::select('kategori')->distinct()->get();
@@ -42,7 +63,11 @@ class BarangController extends Controller
             'barang',
             'kategori',
             'merk',
-            'type'
+            'type',
+            'tab',
+            'stat_semua',
+            'stat_terjual',
+            'stat_menipis'
         ));
     }
 

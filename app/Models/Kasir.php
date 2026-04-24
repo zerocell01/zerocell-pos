@@ -14,6 +14,9 @@ class Kasir extends Model
         'uang_50000',
         'uang_100000',
         'atm',
-        'dihutang'
+        'dihutang',
+        'uang_paket_data',
+        'uang_pulsa',
+        'uang_tabungan'
     ];
 }
