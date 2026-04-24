@@ -1,59 +1,84 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+<div align="center">
+  <h1 align="center">📱 ZeroCell POS</h1>
+  <p align="center">
+    <strong>A Modern Point of Sale & Cash Management System for Cellular Retailers</strong>
+  </p>
+</div>
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+<hr />
 
-## About Laravel
+## 🌟 Tentang Proyek Ini
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+**ZeroCell POS** adalah aplikasi manajemen *Point of Sale* (POS) dan pembukuan kasir yang dirancang secara khusus untuk toko konter HP dan pulsa. Berbeda dengan aplikasi POS biasa, ZeroCell fokus pada pelacakan **uang tunai fisik** (pecahan laci) dan memisahkan uang digital (ATM, Pulsa, Paket Data) secara terperinci untuk mencegah kebocoran dana.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+Dibangun menggunakan **Laravel**, sistem ini memiliki antarmuka (UI) premium dengan gaya *glassmorphism* modern dan mode gelap (Dark Mode) untuk kenyamanan penggunaan berjam-jam oleh kasir maupun pemilik toko.
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## 🚀 Fitur Utama
 
-## Learning Laravel
+### 📊 1. Dashboard Analitik & Laba
+- **Kalender Laba (Profit Calendar)**: Visualisasi keuntungan/kerugian harian dalam bentuk kalender interaktif. Hari untung ditandai warna hijau, rugi warna merah.
+- **Tracker Target**: Memantau perkembangan laba harian dan bulanan terhadap target yang ditentukan secara *real-time*.
+- **Ringkasan Komprehensif**: Menampilkan total barang, pemasukan, pengeluaran, dan laba bersih secara langsung.
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+### 💰 2. Advanced Cash Management (Kasir)
+- **Pelacakan Pecahan Uang Fisik**: Menghitung secara otomatis total kas dengan menginput lembaran uang tunai (Rp 2.000 hingga Rp 100.000).
+- **Kategori Dana Terpisah**: Pelacakan dana khusus untuk **Uang Pulsa**, **Uang Paket Data**, dan **Uang Tabungan** untuk mencegah uang modal terpakai.
+- **Pelacakan Hutang & ATM**: Mengakomodasi transaksi *cashless* via ATM dan pelacakan dana tertahan karena hutang pelanggan.
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+### 📦 3. Manajemen Stok (Inventory)
+- **Status Stok Cerdas**: Memantau *Produk Terlaris* (paling banyak terjual) dan peringatan *Stok Menipis* dengan filter yang mudah.
+- **Kategorisasi Mendalam**: Mengelompokkan barang berdasarkan Merk, Tipe, dan Kategori.
 
-## Laravel Sponsors
+## 🛠️ Teknologi yang Digunakan
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+- **Backend**: [Laravel](https://laravel.com/) (PHP)
+- **Frontend**: Blade Templating, HTML5, Vanilla CSS
+- **Framework CSS**: Bootstrap 5 (dengan kustomisasi *Glassmorphism* & CSS *Gradients* khusus)
+- **Ikonografi**: Bootstrap Icons
+- **Database**: MySQL
 
-### Premium Partners
+## 💻 Instalasi & Menjalankan Lokal
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+Jika Anda ingin menjalankan aplikasi ini di komputer lokal Anda:
 
-## Contributing
+1. **Clone repository ini**
+   ```bash
+   git clone https://github.com/zerocell01/zerocell-pos.git
+   cd zerocell-pos
+   ```
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+2. **Install dependensi PHP (Composer)**
+   ```bash
+   composer install
+   ```
 
-## Code of Conduct
+3. **Install dependensi Node.js (NPM)**
+   ```bash
+   npm install
+   npm run build
+   ```
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+4. **Konfigurasi Environment**
+   - Salin file `.env.example` menjadi `.env`.
+   - Buka file `.env` dan atur koneksi *database* MySQL Anda (`DB_DATABASE`, `DB_USERNAME`, `DB_PASSWORD`).
 
-## Security Vulnerabilities
+5. **Generate App Key & Jalankan Migrasi**
+   ```bash
+   php artisan key:generate
+   php artisan migrate
+   ```
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+6. **Jalankan Server**
+   ```bash
+   php artisan serve
+   ```
+   Aplikasi bisa diakses melalui browser pada `http://localhost:8000`.
 
-## License
+## 🎨 UI/UX Highlight
+Desain antarmuka (UI) dikembangkan dengan memperhatikan ergonomi visual:
+- Palet warna terspesialisasi (Emerald, Indigo, Rose, Amber) untuk pembedaan kategori kartu kasir.
+- Efek bayangan (*box-shadow*) dengan opasitas spesifik warna untuk memberikan efek menyala (*glowing*).
+- Responsif di perangkat layar lebar (*desktop*) maupun *mobile* (smartphone).
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+---
+*Dikembangkan secara eksklusif untuk operasional **ZeroCell**.*
